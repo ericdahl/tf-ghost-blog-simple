@@ -21,8 +21,8 @@ resource "aws_security_group_rule" "jumphost_ingress_ssh_admin" {
   cidr_blocks       = [var.admin_cidr]
 }
 
-data "aws_ssm_parameter" "ecs_amazon_linux_2" {
-  name = "/aws/service/ecs/optimized-ami/amazon-linux-2/recommended/image_id"
+data "aws_ssm_parameter" "ecs_amazon_linux_2023" {
+  name = "/aws/service/ecs/optimized-ami/amazon-linux-2023/recommended/image_id"
 }
 
 resource "aws_key_pair" "key" {
@@ -30,7 +30,7 @@ resource "aws_key_pair" "key" {
 }
 
 resource "aws_instance" "jumphost" {
-  ami                    = data.aws_ssm_parameter.ecs_amazon_linux_2.value
+  ami                    = data.aws_ssm_parameter.ecs_amazon_linux_2023.value
   instance_type          = "t3.medium"
   subnet_id              = var.subnet_id
   vpc_security_group_ids = [aws_security_group.jumphost.id]
