@@ -86,7 +86,7 @@ resource "aws_ecs_service" "ghost" {
 
   capacity_provider_strategy {
     capacity_provider = "FARGATE_SPOT"
-    weight = 1
+    weight            = 1
   }
 
   propagate_tags = "SERVICE"
